@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Payoff Verdict — Money Prophets</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0A0A0A;
+    --surface: #16130E;
+    --surface-raised: #1E1A12;
+    --gold: #D4AF37;
+    --gold-bright: #F4D03F;
+    --gold-dim: #8B6F2E;
+    --cream: #E8E3D9;
+    --cream-dim: #A39E91;
+    --red: #C0392B;
+    --green: #5B8C5A;
+    --rule: rgba(212, 175, 55, 0.22);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    background-image:
+      radial-gradient(ellipse at top, rgba(212,175,55,0.06), transparent 60%),
+      repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(212,175,55,0.025) 40px);
+    color: var(--cream);
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    padding: 48px 20px 80px;
+  }
+
+  .wrap {
+    max-width: 620px;
+    margin: 0 auto;
+  }
+
+  /* ---- Header ---- */
+  .eyebrow {
+    text-align: center;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--gold-dim);
+    margin-bottom: 14px;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+    font-size: clamp(30px, 5vw, 42px);
+    text-align: center;
+    margin: 0 0 6px;
+    line-height: 1.15;
+    background: linear-gradient(180deg, #F4D03F 0%, #D4AF37 55%, #9c7c25 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .subhead {
+    text-align: center;
+    color: var(--cream-dim);
+    font-size: 15px;
+    max-width: 440px;
+    margin: 0 auto 36px;
+    line-height: 1.6;
+  }
+
+  .ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 0 auto 36px;
+    color: var(--gold-dim);
+  }
+  .ornament .line { width: 56px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold-dim)); }
+  .ornament .line.right { background: linear-gradient(90deg, var(--gold-dim), transparent); }
+  .ornament svg { width: 14px; height: 14px; }
+
+  /* ---- Ledger card ---- */
+  .ledger {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 36px 32px;
+    position: relative;
+  }
+  .ledger::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--gold) 20%, var(--gold-bright) 50%, var(--gold) 80%, transparent);
+  }
+
+  .field {
+    margin-bottom: 22px;
+  }
+  .field:last-of-type { margin-bottom: 0; }
+
+  .field-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 9px;
+  }
+  .field-label .hint {
+    text-transform: none;
+    letter-spacing: 0;
+    color: var(--cream-dim);
+    font-size: 12px;
+  }
+
+  .input-row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid var(--rule);
+    transition: border-color 0.2s ease;
+  }
+  .input-row:focus-within {
+    border-bottom-color: var(--gold);
+  }
+  .prefix, .suffix {
+    font-family: 'IBM Plex Mono', monospace;
+    color: var(--gold-dim);
+    font-size: 20px;
+    padding: 10px 0;
+  }
+  .prefix { padding-right: 4px; }
+  .suffix { padding-left: 4px; }
+
+  input[type="number"] {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--cream);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 22px;
+    font-weight: 500;
+    padding: 10px 0;
+    width: 100%;
+    -moz-appearance: textfield;
+  }
+  input[type="number"]::-webkit-outer-spin-button,
+  input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  input[type="number"]::placeholder { color: #4A4537; }
+
+  .slider-row { margin-top: 4px; }
+  input[type="range"] {
+    width: 100%;
+    -webkit-appearance: none;
+    appearance: none;
+    height: 2px;
+    background: var(--rule);
+    border-radius: 2px;
+    outline: none;
+    margin-top: 12px;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    background: var(--gold-bright);
+    cursor: pointer;
+    box-shadow: 0 0 0 4px rgba(244,208,63,0.15);
+  }
+  input[type="range"]::-moz-range-thumb {
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    background: var(--gold-bright);
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 0 0 4px rgba(244,208,63,0.15);
+  }
+
+  .strategy-toggle {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .strategy-btn {
+    flex: 1;
+    background: var(--surface-raised);
+    border: 1px solid var(--rule);
+    color: var(--cream-dim);
+    font-family: 'Inter', sans-serif;
+    font-size: 12.5px;
+    padding: 9px 10px;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .strategy-btn:hover { border-color: var(--gold-dim); color: var(--cream); }
+  .strategy-btn.active {
+    background: rgba(212,175,55,0.12);
+    border-color: var(--gold);
+    color: var(--gold-bright);
+  }
+
+  .reveal-btn {
+    width: 100%;
+    margin-top: 30px;
+    background: linear-gradient(180deg, var(--gold-bright), var(--gold) 90%);
+    color: #14110A;
+    border: none;
+    border-radius: 3px;
+    padding: 16px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+    box-shadow: 0 4px 18px rgba(212,175,55,0.18);
+  }
+  .reveal-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 22px rgba(212,175,55,0.28); }
+  .reveal-btn:active { transform: translateY(0); }
+
+  .error-msg {
+    color: #D88;
+    font-size: 12.5px;
+    margin-top: 14px;
+    text-align: center;
+    display: none;
+    font-family: 'Inter', sans-serif;
+  }
+
+  /* ---- Verdict ---- */
+  .verdict {
+    margin-top: 28px;
+    padding-top: 28px;
+    border-top: 1px solid var(--rule);
+    display: none;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+  .verdict.show {
+    display: block;
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .verdict-label {
+    text-align: center;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--gold-dim);
+    margin-bottom: 10px;
+  }
+
+  .verdict-date {
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-weight: 600;
+    font-size: clamp(28px, 6vw, 38px);
+    color: var(--gold-bright);
+    margin: 0 0 6px;
+  }
+
+  .verdict-sub {
+    text-align: center;
+    color: var(--cream-dim);
+    font-size: 13.5px;
+    margin-bottom: 26px;
+  }
+  .verdict-sub strong { color: var(--cream); font-weight: 600; }
+
+  .compare {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-bottom: 22px;
+  }
+  .compare-col {
+    background: var(--surface-raised);
+    padding: 18px 16px;
+  }
+  .compare-col.win { background: rgba(212,175,55,0.07); }
+  .compare-title {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--cream-dim);
+    margin-bottom: 10px;
+  }
+  .compare-col.win .compare-title { color: var(--gold); }
+  .compare-figure {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 19px;
+    font-weight: 600;
+    color: var(--cream);
+    margin-bottom: 4px;
+  }
+  .compare-figure.red { color: #D9776A; }
+  .compare-figure.gold { color: var(--gold-bright); }
+  .compare-detail { font-size: 11.5px; color: var(--cream-dim); }
+
+  .savings-line {
+    text-align: center;
+    font-size: 14px;
+    color: var(--cream);
+    padding: 14px;
+    background: rgba(91, 140, 90, 0.1);
+    border: 1px solid rgba(91, 140, 90, 0.3);
+    border-radius: 3px;
+    margin-bottom: 4px;
+  }
+  .savings-line strong { color: #7FB87E; font-family: 'IBM Plex Mono', monospace; }
+
+  /* ---- Lead capture ---- */
+  .gate {
+    margin-top: 30px;
+    background: var(--surface-raised);
+    border: 1px solid var(--gold-dim);
+    border-radius: 4px;
+    padding: 26px 24px;
+    text-align: center;
+  }
+  .gate-icon {
+    width: 30px; height: 30px;
+    margin: 0 auto 14px;
+    color: var(--gold);
+  }
+  .gate h3 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+    font-size: 19px;
+    color: var(--gold-bright);
+    margin: 0 0 8px;
+  }
+  .gate p {
+    font-size: 13.5px;
+    color: var(--cream-dim);
+    line-height: 1.6;
+    margin: 0 0 18px;
+    max-width: 380px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .gate-form {
+    display: flex;
+    gap: 8px;
+    max-width: 380px;
+    margin: 0 auto;
+  }
+  .gate-form input[type="email"] {
+    flex: 1;
+    background: var(--bg);
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    color: var(--cream);
+    font-family: 'Inter', sans-serif;
+    font-size: 13.5px;
+    padding: 12px 14px;
+    outline: none;
+  }
+  .gate-form input[type="email"]:focus { border-color: var(--gold); }
+  .gate-form button {
+    background: var(--gold);
+    color: #14110A;
+    border: none;
+    border-radius: 3px;
+    padding: 12px 18px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .gate-form button:hover { background: var(--gold-bright); }
+  .gate-fine {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10.5px;
+    color: #5A5544;
+    margin-top: 12px;
+  }
+
+  .gate-success {
+    display: none;
+    color: #7FB87E;
+    font-size: 14px;
+    padding: 8px 0;
+  }
+  .gate-success.show { display: block; }
+
+  footer {
+    text-align: center;
+    margin-top: 36px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.06em;
+    color: #4A4537;
+    line-height: 1.8;
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <div class="eyebrow">Money Prophets · Free Tool</div>
+  <h1>The Payoff Verdict</h1>
+  <p class="subhead">Three numbers tell you the truth your statement won't. Enter your balance, your rate, and what you can actually pay — and see the real date you'll be free.</p>
+
+  <div class="ornament">
+    <span class="line"></span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 2l2.4 7.2H22l-6 4.4 2.3 7.2L12 16.4 5.7 20.8 8 13.6 2 9.2h7.6z"/></svg>
+    <span class="line right"></span>
+  </div>
+
+  <div class="ledger">
+
+    <div class="field">
+      <div class="field-label">
+        <span>Current Balance</span>
+      </div>
+      <div class="input-row">
+        <span class="prefix">$</span>
+        <input type="number" id="balance" placeholder="2,000" min="0" step="1">
+      </div>
+    </div>
+
+    <div class="field">
+      <div class="field-label">
+        <span>Interest Rate (APR)</span>
+        <span class="hint" id="aprValue">22%</span>
+      </div>
+      <div class="slider-row">
+        <input type="range" id="apr" min="0" max="36" step="0.5" value="22">
+      </div>
+    </div>
+
+    <div class="field">
+      <div class="field-label">
+        <span>Monthly Payment</span>
+      </div>
+      <div class="input-row">
+        <span class="prefix">$</span>
+        <input type="number" id="payment" placeholder="100" min="0" step="1">
+      </div>
+    </div>
+
+    <div class="field">
+      <div class="field-label">
+        <span>Compare Against</span>
+      </div>
+      <div class="strategy-toggle">
+        <button class="strategy-btn active" data-min="2" id="minBtn">Minimum Only (2%)</button>
+        <button class="strategy-btn" data-min="3" id="minBtn3">Minimum Only (3%)</button>
+      </div>
+    </div>
+
+    <button class="reveal-btn" id="calcBtn">Reveal My Payoff Date</button>
+    <div class="error-msg" id="errorMsg">Enter a balance and monthly payment above your minimum to see your verdict.</div>
+
+    <div class="verdict" id="verdict">
+      <div class="verdict-label">Your Verdict</div>
+      <div class="verdict-date" id="verdictDate">—</div>
+      <div class="verdict-sub" id="verdictSub">—</div>
+
+      <div class="compare">
+        <div class="compare-col" id="minCol">
+          <div class="compare-title">Minimum Payments</div>
+          <div class="compare-figure red" id="minTime">—</div>
+          <div class="compare-detail" id="minInterest">—</div>
+        </div>
+        <div class="compare-col win">
+          <div class="compare-title">Your Plan</div>
+          <div class="compare-figure gold" id="yourTime">—</div>
+          <div class="compare-detail" id="yourInterest">—</div>
+        </div>
+      </div>
+
+      <div class="savings-line" id="savingsLine">—</div>
+    </div>
+
+    <div class="gate" id="gate">
+      <svg class="gate-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 2l2.4 7.2H22l-6 4.4 2.3 7.2L12 16.4 5.7 20.8 8 13.6 2 9.2h7.6z"/></svg>
+      <h3>Take the full tracker with you</h3>
+      <p>Get the free Credit Card Payoff Tracker — a spreadsheet that runs this same math for every card you carry, plus a month-by-month plan to hit your verdict date.</p>
+      <form class="gate-form" id="gateForm">
+        <input type="email" id="emailInput" placeholder="your@email.com" required>
+        <button type="submit">Send It</button>
+      </form>
+      <div class="gate-success" id="gateSuccess">✦ Check your inbox — the tracker's on its way.</div>
+      <div class="gate-fine">No spam. One email. Unsubscribe anytime.</div>
+    </div>
+
+  </div>
+
+  <footer>
+    FOR EDUCATIONAL PURPOSES ONLY — NOT FINANCIAL ADVICE<br>
+    ESTIMATES ASSUME A FIXED APR AND CONSISTENT MONTHLY PAYMENTS
+  </footer>
+
+</div>
+
+<script>
+  const aprSlider = document.getElementById('apr');
+  const aprValue = document.getElementById('aprValue');
+  aprSlider.addEventListener('input', () => {
+    aprValue.textContent = aprSlider.value + '%';
+  });
+
+  let minPercent = 0.02;
+  const minBtn2 = document.getElementById('minBtn');
+  const minBtn3 = document.getElementById('minBtn3');
+  minBtn2.addEventListener('click', () => {
+    minPercent = 0.02;
+    minBtn2.classList.add('active');
+    minBtn3.classList.remove('active');
+  });
+  minBtn3.addEventListener('click', () => {
+    minPercent = 0.03;
+    minBtn3.classList.add('active');
+    minBtn2.classList.remove('active');
+  });
+
+  function formatMoney(n) {
+    return '$' + Math.round(n).toLocaleString('en-US');
+  }
+
+  function formatMonths(months) {
+    if (months >= 999) return '25+ years';
+    const years = Math.floor(months / 12);
+    const rem = Math.round(months % 12);
+    if (years === 0) return rem + ' mo';
+    if (rem === 0) return years + ' yr';
+    return years + ' yr ' + rem + ' mo';
+  }
+
+  // Simulates payoff for a FIXED monthly payment
+  function simulateFixed(balance, apr, payment) {
+    const monthlyRate = apr / 100 / 12;
+    let bal = balance;
+    let totalInterest = 0;
+    let months = 0;
+    const maxMonths = 600;
+
+    if (payment <= bal * monthlyRate) {
+      return { months: Infinity, totalInterest: Infinity, neverPaysOff: true };
+    }
+
+    while (bal > 0 && months < maxMonths) {
+      const interest = bal * monthlyRate;
+      totalInterest += interest;
+      let principalPaid = payment - interest;
+      if (principalPaid > bal) principalPaid = bal;
+      bal -= principalPaid;
+      months++;
+    }
+    return { months, totalInterest, neverPaysOff: months >= maxMonths };
+  }
+
+  // Simulates payoff using a DECLINING minimum payment (X% of remaining balance, floor $25)
+  function simulateMinimum(balance, apr, minPct) {
+    const monthlyRate = apr / 100 / 12;
+    let bal = balance;
+    let totalInterest = 0;
+    let months = 0;
+    const maxMonths = 600;
+    const floorPayment = 25;
+
+    while (bal > 0 && months < maxMonths) {
+      const interest = bal * monthlyRate;
+      let payment = Math.max(bal * minPct, floorPayment, interest + 1);
+      if (payment > bal + interest) payment = bal + interest;
+      totalInterest += interest;
+      let principalPaid = payment - interest;
+      if (principalPaid > bal) principalPaid = bal;
+      bal -= principalPaid;
+      months++;
+    }
+    return { months, totalInterest, neverPaysOff: months >= maxMonths };
+  }
+
+  function addMonthsToToday(months) {
+    const d = new Date();
+    d.setMonth(d.getMonth() + Math.round(months));
+    return d.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+  }
+
+  document.getElementById('calcBtn').addEventListener('click', () => {
+    const balance = parseFloat(document.getElementById('balance').value);
+    const apr = parseFloat(document.getElementById('apr').value);
+    const payment = parseFloat(document.getElementById('payment').value);
+    const errorMsg = document.getElementById('errorMsg');
+    const verdict = document.getElementById('verdict');
+
+    if (!balance || balance <= 0 || !payment || payment <= 0) {
+      errorMsg.style.display = 'block';
+      verdict.classList.remove('show');
+      return;
+    }
+
+    const yourResult = simulateFixed(balance, apr, payment);
+
+    if (yourResult.neverPaysOff) {
+      errorMsg.textContent = 'At this payment, interest grows faster than you can pay it down. Try a higher monthly payment.';
+      errorMsg.style.display = 'block';
+      verdict.classList.remove('show');
+      return;
+    }
+
+    errorMsg.style.display = 'none';
+
+    const minResult = simulateMinimum(balance, apr, minPercent);
+
+    document.getElementById('verdictDate').textContent = addMonthsToToday(yourResult.months);
+    document.getElementById('verdictSub').textContent =
+      'Debt-free in ' + formatMonths(yourResult.months) + ' at $' + payment.toLocaleString() + '/month, paying ' + formatMoney(yourResult.totalInterest) + ' in interest.';
+
+    document.getElementById('minTime').textContent = minResult.neverPaysOff ? '25+ yrs' : formatMonths(minResult.months);
+    document.getElementById('minInterest').textContent = minResult.neverPaysOff
+      ? 'Interest may never stop growing'
+      : formatMoney(minResult.totalInterest) + ' in interest';
+
+    document.getElementById('yourTime').textContent = formatMonths(yourResult.months);
+    document.getElementById('yourInterest').textContent = formatMoney(yourResult.totalInterest) + ' in interest';
+
+    const savingsLine = document.getElementById('savingsLine');
+    if (minResult.neverPaysOff) {
+      savingsLine.innerHTML = 'Your plan saves you from a balance that <strong>never gets paid off</strong> on minimums alone.';
+    } else {
+      const interestSaved = minResult.totalInterest - yourResult.totalInterest;
+      const monthsSaved = minResult.months - yourResult.months;
+      savingsLine.innerHTML = 'Your plan saves <strong>' + formatMoney(interestSaved) + '</strong> in interest and <strong>' + formatMonths(monthsSaved) + '</strong> of payments.';
+    }
+
+    verdict.classList.add('show');
+    verdict.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+
+  document.getElementById('gateForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const form = document.getElementById('gateForm');
+    const success = document.getElementById('gateSuccess');
+    form.style.display = 'none';
+    success.classList.add('show');
+  });
+</script>
+
+</body>
+</html>
